@@ -1,0 +1,21 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  partial-commit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install hk (pinned)
+        run: |
+          curl -fsSL https://github.com/jdx/hk/releases/download/v2.19.0/hk-x86_64-unknown-linux-gnu.tar.gz -o /tmp/hk.tgz
+          mkdir -p /tmp/hkbin
+          tar xzf /tmp/hk.tgz -C /tmp/hkbin
+          echo "/tmp/hkbin" >> "$GITHUB_PATH"
+      - name: Ensure rustfmt
+        run: rustup component add rustfmt
+      - name: Partial-commit acceptance test
+        run: bash scripts/test-partial-commit.sh

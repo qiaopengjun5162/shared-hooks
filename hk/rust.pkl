@@ -1,0 +1,19 @@
+amends "hk:/Config.pkl"
+
+import "hk:/Builtins.pkl"
+
+// Shared Rust pre-commit formatting for qiaopengjun5162 repositories.
+//
+// Design rules (see docs/spec.md):
+// - Format only the files in this commit. Never `cargo fmt --all`, which
+//   rewrites files outside the commit and was the drift source in the
+//   per-repository copies this replaces.
+// - `rustfmt` (not `cargo_fmt`) so hk passes exactly the staged .rs files.
+// - Top-level `steps` gives every consumer check/fix/pre-commit hooks;
+//   pre-commit fixes staged files, re-stages the fix, and stashes unstaged
+//   work so a partial commit only formats its staged version.
+steps {
+  ["rustfmt"] = Builtins.rustfmt
+  ["trailing_whitespace"] = Builtins.trailing_whitespace
+  ["newlines"] = Builtins.newlines
+}
