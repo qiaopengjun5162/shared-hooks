@@ -17,5 +17,10 @@ jobs:
           echo "/tmp/hkbin" >> "$GITHUB_PATH"
       - name: Ensure rustfmt
         run: rustup component add rustfmt
+      - name: Install taplo (pinned)
+        run: |
+          curl -fsSL https://github.com/tamasfe/taplo/releases/download/0.10.0/taplo-linux-x86_64.gz | gzip -d > /tmp/hkbin/taplo
+          chmod +x /tmp/hkbin/taplo
+          taplo --version
       - name: Partial-commit acceptance test
         run: bash scripts/test-partial-commit.sh

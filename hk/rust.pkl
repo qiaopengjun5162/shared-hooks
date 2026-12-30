@@ -12,8 +12,25 @@ import "hk:/Builtins.pkl"
 // - Top-level `steps` gives every consumer check/fix/pre-commit hooks;
 //   pre-commit fixes staged files, re-stages the fix, and stashes unstaged
 //   work so a partial commit only formats its staged version.
+// - TOML uses a custom taplo step, not `Builtins.taplo_format`: the builtin
+//   fixes through `check_diff` without `reorder_keys=true`, which would
+//   silently change the formatting contract MoonPub already enforces
+//   (format-staged / pre-commit entry). Consumers must provision taplo
+//   (mise.toml: taplo = "0.10.0"); the step only runs when a .toml file
+//   is staged, so Rust-only commits do not need it.
 steps {
   ["rustfmt"] = Builtins.rustfmt
+  ["taplo_format"] {
+    glob = List("**/*.toml")
+    check = new CommandSpec {
+      command = "taplo format --check --diff --option reorder_keys=true {{files}}"
+      effect = "read"
+    }
+    fix = new CommandSpec {
+      command = "taplo format --option reorder_keys=true {{files}}"
+      effect = "write"
+    }
+  }
   ["trailing_whitespace"] = Builtins.trailing_whitespace
   ["newlines"] = Builtins.newlines
 }

@@ -12,7 +12,7 @@
 Git 模块引用它（钉 tag），改共享仓一处、发新 tag，各仓改引用版本即生效：
 
 ```pkl
-amends "hk:/git/github.com/qiaopengjun5162/shared-hooks@v0.1.0/hk/rust.pkl"
+amends "hk:/git/github.com/qiaopengjun5162/shared-hooks@v0.2.0/hk/rust.pkl"
 ```
 
 ## 验收标准
@@ -28,11 +28,15 @@ amends "hk:/git/github.com/qiaopengjun5162/shared-hooks@v0.1.0/hk/rust.pkl"
 - AC-4 共享仓改动走 tag 发布；跟分支（`@~main`）只作可选，不作默认，
   避免共享仓一次推送同时改变所有仓的钩子行为。
 - AC-5 本地钩子不替代 CI：云端 API 推送绕过钩子，required checks 保留。
+- AC-6 TOML 格式化与 Rust 同口径：只格式化暂存 .toml、部分提交隔离
+  未暂存改动，且必须带 `reorder_keys=true`（与 MoonPub 既有
+  format-staged / pre-commit 入口等价）；不用 `Builtins.taplo_format`
+  的 check_diff 修复路径（它不带 reorder_keys，会静默改口径）。
+  消费仓 mise.toml 声明 taplo；无 .toml 暂存时该步不运行。
 
 ## 非目标
 
 - 不在本仓放各项目自己的检查（clippy、测试、WASM 校验留在各仓）。
-- TOML 格式化（taplo）待试点跑通后以新 tag 加入，不阻塞 v0.1.0。
 - MoonPub 仍本地开发；本仓只统一钩子配置，不改变开发分工。
 
 ## 来源
