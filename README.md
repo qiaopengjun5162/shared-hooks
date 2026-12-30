@@ -8,7 +8,7 @@
 1. 仓库根目录加 `hk.pkl`，引用本仓的 tag：
 
    ```pkl
-   amends "hk:/git/github.com/qiaopengjun5162/shared-hooks@v0.1.0/hk/rust.pkl"
+   amends "hk:/git/github.com/qiaopengjun5162/shared-hooks@v0.2.0/hk/rust.pkl"
    ```
 
    需要加本仓自己的步骤时，在下面继续写 `steps { ... }`。
@@ -18,9 +18,11 @@
    ```toml
    [tools]
    hk = "2.19.0"
+   taplo = "0.10.0"
    ```
 
-   Rust 工具链需带 rustfmt（`rustup component add rustfmt`）。
+   Rust 工具链需带 rustfmt（`rustup component add rustfmt`）；
+   taplo 只在暂存了 .toml 时才会被调用（带 `reorder_keys=true`）。
 
 3. 装钩子：`hk install`。之后每次 `git commit` 自动格式化暂存文件，
    未暂存的改动原样保留。
